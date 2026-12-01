@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="TypographyDashes">
+    <string name="app_name" translatable="false">Stash</string>
+    <string name="lang_zh" translatable="false">简体中文</string>
+    <string name="lang_en" translatable="false">English</string>
+
+    <!-- Categories & Tabs -->
+    <string name="nav_scenes">Scenes</string>
+    <string name="nav_images">Images</string>
+    <string name="nav_galleries">Galleries</string>
+    <string name="nav_performers">Performers</string>
+    <string name="nav_categories">Browse</string>
+    <string name="tab_all_scenes">Scenes</string>
+    <string name="tab_markers">Markers</string>
+    <string name="tab_tags">Tags</string>
+    <string name="tab_studios">Studios</string>
+    <string name="tab_groups">Groups</string>
+
+    <!-- Common Actions & States -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_reset">Reset</string>
+    <string name="action_apply">Apply</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="action_search">Search</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_close">Close</string>
+    <string name="state_loading_failed">Failed to load</string>
+    <string name="action_switch_server">Switch Server</string>
+    <string name="action_add_server">Add Server</string>
+    <string name="state_not_connected">Disconnected</string>
+    <string name="title_settings">Settings</string>
+    <string name="action_random_jump">Surprise Me</string>
+    <string name="action_random_reshuffle">Reshuffle</string>
+    <string name="title_filter_and_sort">Filter &amp; Sort</string>
+
+    <!-- Server Setup & Switcher -->
+    <string name="connect_server_title">Connect to Stash</string>
+    <string name="edit_server_title">Edit Server</string>
+    <string name="add_server_title">Add Server</string>
+    <string name="server_name_label">Server Name</string>
+    <string name="server_name_hint">e.g. Home NAS / Archive</string>
+    <string name="server_url_label">Server Address</string>
+    <string name="server_url_supporting">Include protocol and port, e.g. http://192.168.1.10:9999</string>
+    <string name="auth_method_title">Authentication</string>
+    <string name="auth_credentials">Account</string>
+    <string name="auth_api_key">API Key</string>
+    <string name="auth_none">None</string>
+    <string name="username_label">Username</string>
+    <string name="password_label">Password</string>
+    <string name="api_key_label">API Key</string>
+    <string name="api_key_hint">Generated in Stash security settings</string>
+    <string name="show_advanced_network">Advanced Network Options</string>
+    <string name="hide_advanced_network">Hide Advanced Network Options</string>
+    <string name="trust_self_signed_title">Trust Self-Signed Certificates</string>
+    <string name="trust_self_signed_desc">Allow local HTTPS servers without public certificates</string>
+    <string name="custom_headers_title">Custom Request Headers</string>
+    <string name="header_name_label">Header</string>
+    <string name="header_value_label">Value</string>
+    <string name="action_add_header">Add</string>
+    <string name="action_test_connection">Test Connection</string>
+    <string name="action_save_and_enter">Save &amp; Connect</string>
+    <string name="action_save_and_enable">Save &amp; Switch</string>
+    <string name="connection_ok_prefix">Connected</string>
+    <string name="connection_failed_title">Connection Failed</string>
+
+    <!-- Filter, Saved Presets & Sort -->
+    <string name="saved_filters_title">Saved Filters</string>
+    <string name="action_manage_presets">Manage</string>
+    <string name="action_done_managing">Done</string>
+    <string name="delete_preset_title">Delete Saved Filter</string>
+    <string name="delete_preset_confirm_fmt">Delete saved filter \"%1$s\" from server?</string>
+    <string name="action_save_current_filter">Save Preset</string>
+    <string name="save_filter_dialog_title">Save Filter Preset</string>
+    <string name="filter_name_label">Preset Name</string>
+    <string name="no_saved_filters">No saved filters for this section</string>
+    <string name="sort_field_title">Sort By</string>
+    <string name="sort_asc">Ascending</string>
+    <string name="sort_desc">Descending</string>
+    <string name="quick_filters_title">Filters</string>
+    <string name="filter_favorites_only">Favorites Only</string>
+    <string name="filter_performer_favorite">Favorite Performer</string>
+    <string name="filter_organized_true">Organized</string>
+    <string name="filter_organized_false">Unorganized</string>
+    <string name="filter_has_markers">Has Markers</string>
+    <string name="filter_has_chapters">Has Chapters</string>
+    <string name="filter_standalone_images">Standalone Images Only</string>
+    <string name="filter_standalone_images_desc">Exclude images that belong to a gallery</string>
+    <string name="filter_rating_title">Minimum Rating</string>
+    <string name="filter_orientation_title">Orientation</string>
+    <string name="orient_all">Any</string>
+    <string name="orient_portrait">Portrait</string>
+    <string name="orient_landscape">Landscape</string>
+    <string name="orient_square">Square</string>
+    <string name="filter_resolution_title">Minimum Resolution</string>
+    <string name="res_any">Any</string>
+    <string name="filter_o_counter_title">Count</string>
+    <string name="filter_play_count_title">Play Count</string>
+    <string name="filter_duration_title">Duration</string>
+    <string name="dur_under_5m">&lt; 5m</string>
+    <string name="dur_5_20m">5-20m</string>
+    <string name="dur_20_60m">20-60m</string>
+    <string name="dur_over_60m">&gt; 60m</string>
+    <string name="filter_performers_title">Performers</string>
+    <string name="filter_studios_title">Studios</string>
+    <string name="filter_tags_title">Tags</string>
+    <string name="filter_missing_property_title">Missing Info</string>
+    <string name="modifier_includes_any">Match Any</string>
+    <string name="modifier_includes_all">Match All</string>
+    <string name="modifier_excludes">Exclude</string>
+
+    <!-- Sort Options -->
+    <string name="sort_date">Release Date</string>
+    <string name="sort_created_at">Date Added</string>
+    <string name="sort_updated_at">Last Updated</string>
+    <string name="sort_title">Title</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_path">File Path</string>
+    <string name="sort_rating">Rating</string>
+    <string name="sort_duration">Duration</string>
+    <string name="sort_filesize">File Size</string>
+    <string name="sort_resolution">Resolution</string>
+    <string name="sort_play_count">Play Count</string>
+    <string name="sort_o_counter">Count</string>
+    <string name="sort_scene_count">Scene Count</string>
+    <string name="sort_image_count">Image Count</string>
+    <string name="sort_gallery_count">Gallery Count</string>
+    <string name="sort_birthdate">Birthdate</string>
+    <string name="sort_seconds">Timestamp</string>
+    <string name="sort_random">Random</string>
+
+    <!-- Empty States -->
+    <string name="empty_scenes">No scenes found</string>
+    <string name="empty_markers">No markers found</string>
+    <string name="empty_images">No images found</string>
+    <string name="empty_galleries">No galleries found</string>
+    <string name="empty_performers">No performers found</string>
+    <string name="empty_tags">No tags found</string>
+    <string name="empty_studios">No studios found</string>
+    <string name="empty_groups">No groups found</string>
+    <string name="empty_filter_hint">Try clearing your search or adjusting filters</string>
+
+    <!-- Media Details, Viewer & Player -->
+    <string name="action_start_reading">Read Gallery</string>
+    <string name="chapters_title">Chapters</string>
+    <string name="viewer_preloaded_fmt">Preloaded +%1$d</string>
+    <string name="o_counter_label">Count</string>
+    <string name="o_counter_dialog_title">Modify Count</string>
+    <string name="o_counter_current_fmt">Current count is %1$d. Choose an action:</string>
+    <string name="o_counter_decrement">Decrease by 1</string>
+    <string name="o_counter_reset_zero">Reset to 0</string>
+    <string name="action_rate_and_edit">Edit Info</string>
+    <string name="action_save_original">Save Original</string>
+    <string name="saved_image_toast_fmt">Saved to %1$s</string>
+    <string name="details_and_specs">Details</string>
+    <string name="reading_mode_ltr">Left to Right</string>
+    <string name="reading_mode_rtl">Right to Left</string>
+    <string name="reading_mode_webtoon">Vertical Strip</string>
+    <string name="fit_screen">Fit Screen</string>
+    <string name="fit_width">Fill Width</string>
+    <string name="fit_crop">Crop to Fill</string>
+    <string name="video_fit_ratio">Original Ratio</string>
+    <string name="video_cover_fill">Fill Screen</string>
+    <string name="speed_boost_2x">2x Speed</string>
+    <string name="action_external_player">External Player</string>
+    <string name="scene_markers_timeline">Markers</string>
+    <string name="flip_cover_hint">Tap cover to view back cover</string>
+    <string name="showing_back_cover">Showing back cover, tap to flip back</string>
+    <string name="prefix_parent_tag">Parent</string>
+    <string name="prefix_child_tag">Child</string>
+    <string name="prefix_parent_studio">Parent</string>
+    <string name="prefix_child_studio">Sub-studio</string>
+    <string name="prefix_studio">Studio</string>
+    <string name="prefix_gallery">Gallery</string>
+    <string name="prefix_group">Group</string>
+    <string name="prefix_photographer">Photographer</string>
+    <string name="prefix_director">Director</string>
+    <string name="action_clear_rating">Clear</string>
+    <string name="state_unrated">Unrated</string>
+    <string name="label_mark_organized">Organized</string>
+    <string name="label_organized">Organized</string>
+    <string name="label_unorganized">Unorganized</string>
+    <string name="action_toggle_organized">Toggle Organized</string>
+    <string name="label_title_or_name">Title / Name</string>
+    <string name="label_details_or_notes">Description / Notes</string>
+
+    <!-- Gender Labels -->
+    <string name="gender_female">Female</string>
+    <string name="gender_male">Male</string>
+    <string name="gender_trans_female">Trans Female</string>
+    <string name="gender_trans_male">Trans Male</string>
+    <string name="gender_non_binary">Non-Binary</string>
+    <string name="gender_intersex">Intersex</string>
+
+    <!-- Settings -->
+    <string name="settings_servers_section">Servers</string>
+    <string name="server_console_btn">Server Console</string>
+    <string name="switched_server_fmt">Switched to %1$s</string>
+    <string name="settings_categories_section">Navigation Tabs</string>
+    <string name="settings_categories_desc">Choose and reorder tabs shown on the bottom bar</string>
+    <string name="keep_at_least_one_category">At least one tab must stay visible</string>
+    <string name="startup_category_title">Default Tab on Launch</string>
+    <string name="always_show_nav_labels_title">Always Show Tab Labels</string>
+    <string name="always_show_nav_labels_desc">Show text labels for inactive tabs as well</string>
+    <string name="settings_viewer_section">Image Viewer</string>
+    <string name="preload_ahead_title">Preload Upcoming Images</string>
+    <string name="preload_off">Off</string>
+    <string name="preload_count_fmt">%1$d</string>
+    <string name="preload_wifi_only_title">Preload on Wi-Fi Only</string>
+    <string name="preload_wifi_only_desc">Pause background preloading on mobile data</string>
+    <string name="default_reading_mode_title">Default Reading Direction</string>
+    <string name="default_fit_mode_title">Default Scale Mode</string>
+    <string name="grid_layout_and_cols_title">Image Grid Layout</string>
+    <string name="layout_masonry">Masonry</string>
+    <string name="layout_uniform_grid">Grid</string>
+    <plurals name="columns_fmt">
+        <item quantity="one">%1$d col</item>
+        <item quantity="other">%1$d cols</item>
+    </plurals>
+    <string name="edge_tap_turn_title">Tap Screen Edges to Turn Page</string>
+    <string name="edge_tap_turn_desc">Tap the left or right edge to switch images</string>
+    <string name="volume_key_turn_title">Volume Keys to Turn Page</string>
+    <string name="volume_key_turn_desc">Use volume buttons to switch images in viewer</string>
+    <string name="show_filmstrip_title">Thumbnail Filmstrip</string>
+    <string name="show_filmstrip_desc">Show thumbnail strip at the bottom of the viewer</string>
+    <string name="ultra_hdr_title">HDR Image Display</string>
+    <string name="ultra_hdr_desc">Display HDR photos with full dynamic range on supported screens</string>
+    <string name="keep_screen_on_title">Keep Screen On While Viewing</string>
+    <string name="keep_screen_on_desc">Prevent screen timeout in image viewer and slideshows</string>
+    <string name="slideshow_interval_title">Slideshow Interval</string>
+    <string name="seconds_fmt">%1$ds</string>
+    <string name="settings_video_section">Video Player</string>
+    <string name="preferred_quality_title">Default Stream Quality</string>
+    <string name="quality_direct">Original</string>
+    <string name="quality_adaptive">Adaptive</string>
+    <string name="auto_play_title">Auto-Play Videos</string>
+    <string name="auto_play_desc">Start playing immediately when opening a scene</string>
+    <string name="auto_resume_title">Resume Playback</string>
+    <string name="auto_resume_desc">Continue from your last saved position</string>
+    <string name="sync_activity_title">Sync Watch History</string>
+    <string name="sync_activity_desc">Save playback progress and play count to server</string>
+    <string name="double_tap_seek_title">Double-Tap Seek</string>
+    <string name="loop_short_video_title">Auto-Loop Short Videos</string>
+    <string name="loop_off">Off</string>
+    <string name="settings_appearance_section">Appearance &amp; Language</string>
+    <string name="language_title">Language</string>
+    <string name="lang_system">System</string>
+    <string name="theme_mode_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="dynamic_color_title">Dynamic Color</string>
+    <string name="dynamic_color_desc">Adapt theme colors to your wallpaper</string>
+    <string name="pure_black_dark_title">Pure Black Dark Mode</string>
+    <string name="pure_black_dark_desc">Use solid black backgrounds in dark mode</string>
+    <string name="rating_format_title">Rating Style</string>
+    <string name="rating_stars_5">5 Stars</string>
+    <string name="rating_score_100">0-100 Score</string>
+    <string name="card_badges_title">Thumbnail Badges</string>
+    <string name="card_badges_desc">Show resolution and rating badges on covers</string>
+    <string name="page_size_title">Items per Page</string>
+    <string name="per_page_fmt">%1$d / page</string>
+    <string name="settings_privacy_section">Privacy &amp; Security</string>
+    <string name="biometric_lock_title">App Lock</string>
+    <string name="biometric_lock_desc">Require biometrics or screen lock on launch</string>
+    <string name="biometric_unavailable">No screen lock or biometrics set up on this device</string>
+    <string name="secure_screen_title">Hide in App Switcher &amp; Block Screenshots</string>
+    <string name="secure_screen_desc">Hide app preview in recents and disable screenshots</string>
+    <string name="sfw_blur_title">Blur Thumbnails in Lists</string>
+    <string name="sfw_blur_desc">Blur cover thumbnails until opened</string>
+    <string name="clear_search_history_btn">Clear Search History</string>
+    <string name="search_history_cleared">Search history cleared</string>
+    <string name="settings_storage_section">Storage &amp; Backup</string>
+    <string name="image_cache_usage_title">Image Cache</string>
+    <string name="clear_cache_btn">Clear Cache</string>
+    <string name="image_cache_cleared">Image cache cleared</string>
+    <string name="disk_cache_limit_title">Cache Size Limit</string>
+    <string name="export_config_btn">Export Settings</string>
+    <string name="import_config_btn">Import Settings</string>
+    <string name="config_exported_toast">Settings copied to clipboard</string>
+    <string name="clipboard_empty_toast">Clipboard is empty</string>
+    <string name="config_imported_toast">Settings imported</string>
+    <string name="config_invalid_toast">Clipboard does not contain valid settings</string>
+    <string name="settings_about_section">About</string>
+    <string name="about_version_label">Version</string>
+    <string name="about_repo_label">Source Code</string>
+
+    <!-- Server Console -->
+    <string name="server_stats_title">Library Overview</string>
+    <string name="server_tasks_title">Maintenance</string>
+    <string name="task_scan">Scan Library</string>
+    <string name="task_generate">Generate Previews</string>
+    <string name="task_auto_tag">Auto-Tag</string>
+    <string name="task_verify_paths">Verify Paths</string>
+    <string name="task_optimise_db">Optimize Database</string>
+    <string name="task_started_fmt">Started %1$s (#%2$s)</string>
+    <string name="job_queue_title">Running Jobs</string>
+    <string name="stop_all_jobs_btn">Stop All</string>
+    <string name="no_running_jobs">No active or queued jobs</string>
+    <string name="recent_logs_title">Recent Logs</string>
+
+    <!-- Lock Screen -->
+    <string name="app_locked_title">Stash Locked</string>
+    <string name="app_locked_desc">Verify your identity to continue</string>
+    <string name="unlock_btn">Unlock</string>
+
+    <!-- Error Messages -->
+    <string name="err_invalid_image_url">Invalid image URL</string>
+    <string name="err_download_failed_http">Download failed (%1$d)</string>
+    <string name="err_create_media_file">Unable to save image to gallery</string>
+    <string name="err_write_media_file">Failed to write image file</string>
+    <string name="err_invalid_credentials">Incorrect username or password</string>
+    <string name="err_login_failed_http">Sign-in failed (%1$d)</string>
+    <string name="err_login_no_session">Sign-in failed. Check whether password login is enabled on the server.</string>
+    <string name="err_no_server_configured">No server configured</string>
+    <string name="err_invalid_server_scheme">Server address must start with http:// or https://</string>
+    <string name="err_auth_failed">Authentication failed (401)</string>
+    <string name="err_access_denied">Access denied (403)</string>
+    <string name="err_server_request_failed">Server request failed</string>
+    <string name="err_empty_server_response">Empty response from server</string>
+    <string name="err_connection_failed">Connection failed</string>
+</resources>

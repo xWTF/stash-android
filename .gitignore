@@ -1,35 +1,37 @@
-# Gradle files
+# Gradle & Kotlin build outputs
 .gradle/
 build/
+**/build/
 .kotlin/
 
-# Local configuration file (sdk path, etc)
+# Local SDK / signing configuration
 local.properties
+*.jks
+*.keystore
+*.p12
+!app/signing/aosp-testkey.p12
 
-# Log/OS Files
-*.log
+# Keep Gradle Wrapper jar tracked even if global gitignore ignores *.jar
+!gradle/wrapper/gradle-wrapper.jar
 
-# Android Studio generated files and folders
+# Android Studio / IntelliJ IDEA
+*.iml
+.idea/
 captures/
 .externalNativeBuild/
 .cxx/
-*.aab
 *.apk
+*.aab
 output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
 misc.xml
 deploymentTargetDropDown.xml
 render.experimental.xml
 
-# Keystore files
-*.jks
-*.keystore
-
-# Google Services (e.g. APIs or Firebase)
-google-services.json
-
-# Android Profiling
+# Profiling & logs
+*.log
 *.hprof
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

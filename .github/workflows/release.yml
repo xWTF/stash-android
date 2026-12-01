@@ -1,0 +1,139 @@
+name: Build & Draft Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "版本标签（如 v1.0.0；留空则从当前 tag 或 commit 自动推导）"
+        required: false
+        type: string
+      publish_draft:
+        description: "上传并创建 Draft GitHub Release（人工确认后再正式发布）"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-publish:
+    name: Build Release APK & Draft Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Accept Android SDK licenses
+        run: |
+          if [ -f "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          fi
+
+      - name: Resolve version from tag or input
+        id: meta
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          SHORT_SHA="$(git rev-parse --short=7 HEAD)"
+          if [ -n "$INPUT_VERSION" ]; then
+            RAW_TAG="$INPUT_VERSION"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            RAW_TAG="$REF_NAME"
+          else
+            EXACT_TAG="$(git describe --tags --exact-match 2>/dev/null || true)"
+            if [ -n "$EXACT_TAG" ]; then
+              RAW_TAG="$EXACT_TAG"
+            else
+              RAW_TAG="v0.0.0-g${SHORT_SHA}"
+            fi
+          fi
+
+          VERSION_NAME="${RAW_TAG#v}"
+          if [[ "$RAW_TAG" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+            RELEASE_TAG="v${RAW_TAG}"
+          else
+            RELEASE_TAG="$RAW_TAG"
+          fi
+
+          if [[ "$VERSION_NAME" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+) ]]; then
+            VER_CODE=$(( BASH_REMATCH[1] * 10000 + BASH_REMATCH[2] * 100 + BASH_REMATCH[3] ))
+            if [ "$VER_CODE" -lt 1 ]; then VER_CODE=1; fi
+          else
+            VER_CODE="$RUN_NUMBER"
+          fi
+
+          APK_NAME="stash-android-${RELEASE_TAG}.apk"
+          echo "release_tag=${RELEASE_TAG}" >> "$GITHUB_OUTPUT"
+          echo "version_name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VER_CODE}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Run Lint, unit tests & assemble Release APK
+        env:
+          VER_NAME: ${{ steps.meta.outputs.version_name }}
+          VER_CODE: ${{ steps.meta.outputs.version_code }}
+        run: |
+          chmod +x ./gradlew
+          ./gradlew lintDebug testDebugUnitTest assembleRelease \
+            -PversionName="$VER_NAME" \
+            -PversionCode="$VER_CODE" \
+            --no-daemon
+
+      - name: Prepare release artifacts
+        env:
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-release.apk "dist/${APK_NAME}"
+          (cd dist && sha256sum "${APK_NAME}" > "${APK_NAME}.sha256")
+
+      - name: Generate build provenance attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: dist/${{ steps.meta.outputs.apk_name }}
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.apk_name }}
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Create or update Draft GitHub Release
+        if: github.event_name == 'push' || inputs.publish_draft == true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.meta.outputs.release_tag }}
+          name: ${{ steps.meta.outputs.release_tag }}
+          draft: true
+          prerelease: ${{ contains(steps.meta.outputs.release_tag, '-') }}
+          generate_release_notes: true
+          files: |
+            dist/${{ steps.meta.outputs.apk_name }}
+            dist/${{ steps.meta.outputs.apk_name }}.sha256
