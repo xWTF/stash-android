@@ -114,9 +114,17 @@ jobs:
           (cd dist && sha256sum "${APK_NAME}" > "${APK_NAME}.sha256")
 
       - name: Generate build provenance attestation
+        id: attest
         uses: actions/attest@v4
         with:
           subject-path: dist/${{ steps.meta.outputs.apk_name }}
+
+      - name: Copy Sigstore attestation bundle
+        env:
+          BUNDLE_PATH: ${{ steps.attest.outputs.bundle-path }}
+          APK_NAME: ${{ steps.meta.outputs.apk_name }}
+        run: |
+          cp "$BUNDLE_PATH" "dist/${APK_NAME}.sigstore.json"
 
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
@@ -134,6 +142,18 @@ jobs:
           draft: true
           prerelease: ${{ contains(steps.meta.outputs.release_tag, '-') }}
           generate_release_notes: true
+          body: |
+            > [!NOTE]
+            > This APK is signed with the public AOSP `testkey` (`SHA-256: A4:0D:A8:0A:59:D1:70:CA:A9:50:CF:15:C1:8C:45:4D:47:A3:9B:26:98:9D:8B:64:0E:CD:74:5B:A7:1B:F5:DC`).
+            >
+            > **Verify before installing:**
+            > ```bash
+            > gh attestation verify ${{ steps.meta.outputs.apk_name }} --repo ${{ github.repository }}
+            >
+            > # Or verify offline with the attached Sigstore bundle:
+            > gh attestation verify ${{ steps.meta.outputs.apk_name }} --repo ${{ github.repository }} --bundle ${{ steps.meta.outputs.apk_name }}.sigstore.json
+            > ```
           files: |
             dist/${{ steps.meta.outputs.apk_name }}
             dist/${{ steps.meta.outputs.apk_name }}.sha256
+            dist/${{ steps.meta.outputs.apk_name }}.sigstore.json
