@@ -30,7 +30,12 @@ data class ServerProfile(
     val lastConnectedVersion: String? = null
 ) {
     val normalizedBaseUrl: String
-        get() = baseUrl.trim().trimEnd('/')
+        get() = baseUrl
+            .trim()
+            .replace('：', ':')
+            .replace('／', '/')
+            .replace(" ", "")
+            .trimEnd('/')
 }
 
 data class ConnectionTestResult(

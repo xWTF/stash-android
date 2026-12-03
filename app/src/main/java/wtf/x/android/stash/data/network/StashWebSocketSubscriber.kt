@@ -70,10 +70,13 @@ class StashWebSocketSubscriber @Inject constructor(
                 val wsUrl = buildWsUrl(profile.normalizedBaseUrl)
                 if (wsUrl == null) return@launch
 
-                val reqBuilder = Request.Builder()
-                    .url(wsUrl)
-                    .header("Sec-WebSocket-Protocol", "graphql-transport-ws")
-                    .tag(ServerProfile::class.java, profile)
+                val req = runCatching {
+                    Request.Builder()
+                        .url(wsUrl)
+                        .header("Sec-WebSocket-Protocol", "graphql-transport-ws")
+                        .tag(ServerProfile::class.java, profile)
+                        .build()
+                }.getOrNull() ?: return@launch
 
                 val client = httpClient.webSocketClientFor(profile)
                 val listener = object : WebSocketListener() {
@@ -139,7 +142,7 @@ class StashWebSocketSubscriber @Inject constructor(
                     }
                 }
 
-                activeSocket = client.newWebSocket(reqBuilder.build(), listener)
+                activeSocket = client.newWebSocket(req, listener)
                 closedSignal.await()
                 delay(backoffMs)
                 backoffMs = (backoffMs * 2).coerceAtMost(20_000L)
